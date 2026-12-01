@@ -1,0 +1,100 @@
+{
+  "bcr_version": "1.0.0",
+  "project": {
+    "name": "",
+    "code": ""
+  },
+  "workflow": {
+    "interaction": "guided",
+    "depth": "standard",
+    "research_before_planning": true,
+    "plan_check": true,
+    "max_plan_check_iterations": 3,
+    "parallel_execution": true,
+    "auto_verify_after_execute": true
+  },
+  "git": {
+    "enabled": true,
+    "commit_per_task": true,
+    "commit_format": "{type}({scope}): {summary} [{ids}]",
+    "commit_planning_files": true
+  },
+  "paths": {
+    "source": ["src"],
+    "tests": ["test", "tests"],
+    "models": [],
+    "exclude": [".git", ".bcr", ".claude", "build", "out", "dist", "node_modules", "third_party", "vendor"]
+  },
+  "targets": [
+    {
+      "id": "main",
+      "subsystem": "",
+      "description": "",
+      "source": [],
+      "tests": []
+    }
+  ],
+  "ids": {
+    "hazard": "HAZ",
+    "safety_goal": "SG",
+    "safety_requirement": "SR",
+    "requirement": "REQ",
+    "interface": "IF",
+    "test_case": "TC",
+    "deviation": "DEV",
+    "change_request": "CR",
+    "assumption": "ASM",
+    "number_padding": 3
+  },
+  "trace": {
+    "definition_files": [
+      ".bcr/SAFETY.md",
+      ".bcr/REQUIREMENTS.md",
+      ".bcr/icd/*.md",
+      ".bcr/deviations/*.md",
+      ".bcr/changes/*.md"
+    ],
+    "evidence_files": [
+      ".bcr/phases/*/RESULTS.md",
+      ".bcr/phases/*/VERIFICATION.md",
+      ".bcr/phases/*/TEST-PROCEDURES.md"
+    ],
+    "implements_tags": ["@req", "@implements", "@satisfies"],
+    "verifies_tags": ["@verifies", "@tests"],
+    "parent_fields": ["Derived from", "Parent", "Parents", "Mitigates", "Satisfies", "Refines", "Allocated from", "Traces to"],
+    "scan_extensions": ["c", "h", "cc", "cpp", "cxx", "hh", "hpp", "hxx", "inc", "s", "asm", "rs", "py", "m", "st", "scl", "iecst", "java", "cs", "go", "ts", "js", "vhd", "vhdl", "v", "sv", "robot", "feature", "yaml", "yml", "json", "xml", "txt", "md"],
+    "extra_links": ".bcr/trace-links.csv",
+    "require_test_for_safety": true,
+    "require_implementation_for_software_items": true
+  },
+  "safety": {
+    "integrity_scheme": "",
+    "protection_mode": "ask",
+    "protected_paths": [],
+    "signoff_required_for": ["safety-analysis", "safety-requirements", "protected-code", "limit-parameters", "release"]
+  },
+  "fast_check": {
+    "command": "",
+    "match": ["**/*.c", "**/*.h", "**/*.cpp", "**/*.hpp"],
+    "timeout_seconds": 60
+  },
+  "gates": [
+    { "id": "build", "name": "Build (all targets, warnings as errors)", "kind": "auto", "required": true, "command": "", "timeout_seconds": 1800 },
+    { "id": "static", "name": "Static analysis / coding standard", "kind": "auto", "required": true, "command": "", "timeout_seconds": 1800 },
+    { "id": "unit", "name": "Unit tests (host)", "kind": "auto", "required": true, "command": "", "timeout_seconds": 1800 },
+    { "id": "integration", "name": "Integration tests (host / simulated)", "kind": "n/a", "required": false, "command": "" },
+    { "id": "coverage", "name": "Structural coverage", "kind": "n/a", "required": false, "command": "" },
+    { "id": "resources", "name": "Memory, stack and timing budgets", "kind": "n/a", "required": false, "command": "" },
+    { "id": "mil", "name": "Model-in-the-loop", "kind": "n/a", "required": false, "command": "" },
+    { "id": "sil", "name": "Software-in-the-loop / back-to-back", "kind": "n/a", "required": false, "command": "" },
+    { "id": "pil", "name": "Processor-in-the-loop / on-target timing", "kind": "n/a", "required": false, "command": "" },
+    { "id": "hil", "name": "Hardware-in-the-loop", "kind": "n/a", "required": false, "command": "" },
+    { "id": "bench", "name": "Bench / rig test with real hardware", "kind": "n/a", "required": false, "command": "" },
+    { "id": "system", "name": "System integration / FAT", "kind": "n/a", "required": false, "command": "" },
+    { "id": "site", "name": "Site acceptance / commissioning", "kind": "n/a", "required": false, "command": "" },
+    { "id": "grid", "name": "Grid-code compliance / model validation", "kind": "n/a", "required": false, "command": "" }
+  ],
+  "dvp": {
+    "export_file": ".bcr/DVP-EXPORT.csv"
+  }
+}
