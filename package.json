@@ -1,0 +1,23 @@
+{
+  "name": "battery-coder",
+  "version": "1.0.0",
+  "description": "BCR (Battery CodeR): spec-driven, safety-aware Claude Code framework for battery energy storage system software (BMS, PCS, EMS, PPC and more)",
+  "bin": {
+    "battery-coder": "install.js"
+  },
+  "files": [
+    "install.js",
+    "install.cmd",
+    "src/",
+    "docs/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run-tests.js"
+  },
+  "keywords": ["claude-code", "bess", "bms", "ems", "pcs", "ppc", "embedded", "functional-safety", "spec-driven"],
+  "license": "UNLICENSED"
+}
